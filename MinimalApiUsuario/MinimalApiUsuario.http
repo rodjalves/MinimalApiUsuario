@@ -1,0 +1,57 @@
+@MinimalApiUsuario_HostAddress = http://localhost:5020
+### listas usuarios/ adicionando 2 da base program
+GET {{MinimalApiUsuario_HostAddress}}/usuarios
+Accept: application/json
+
+### Validar senha inválida, apenas 3 caracteres na senha, (deve retornar 400)
+POST {{MinimalApiUsuario_HostAddress}}/usuarios
+Content-Type: application/json
+
+{
+  "nome": "João Silva",
+  "email": "joao.silva@gmail.com",
+  "senha": "123",
+  "cargo": "Desenvolvedor",
+  "ativo": true,
+  "criado_em": "{{$datetime iso8601}}"
+}
+
+### Validar senha válida (deve criar o usuário), senha válida, 6 caracteres p validar
+
+POST {{MinimalApiUsuario_HostAddress}}/usuarios
+Content-Type: application/json
+
+{
+  "nome": "João Silva",
+  "email": "joao.silva@gmail.com",
+  "senha": "123456",
+  "cargo": "Desenvolvedor",
+  "ativo": true,
+  "criado_em": "{{$datetime iso8601}}"
+}
+
+### Buscar exemplos por ID
+GET {{MinimalApiUsuario_HostAddress}}/usuarios/5
+Accept: application/json
+
+### Atualizar usuário por ID
+PUT {{MinimalApiUsuario_HostAddress}}/usuarios/2
+Content-Type: application/json
+
+{
+  "nome": "Atualiza Nome",
+  "email": "Atualiza email",
+  "cargo": "Atualiza cargo"
+}
+### Atualiza Parcialmente --> somente o nome
+PATCH {{MinimalApiUsuario_HostAddress}}/usuarios/3
+Content-Type: application/json
+
+{
+  "nome": "Atualiza o nome"
+}
+
+### remove itens por id
+
+DELETE {{MinimalApiUsuario_HostAddress}}/usuarios/3
+Accept: application/json
